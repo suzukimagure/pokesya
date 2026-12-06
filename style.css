@@ -1,0 +1,101 @@
+/* ポケット証明写真（ポケ写） */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body { background: #eef4fb; font-family: sans-serif; }
+
+.container {
+    max-width: 760px;
+    margin: 24px auto 0 auto;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    overflow: hidden;
+}
+
+.header {
+    background: linear-gradient(45deg, #42a5f5 0%, #7e57c2 100%);
+    color: white;
+    padding: 28px;
+    text-align: center;
+}
+.header h1 { font-size: 2em; margin-bottom: 8px; }
+.header p { opacity: 0.9; }
+
+main { padding: 24px 26px 30px; }
+section { margin-bottom: 30px; }
+h2 { font-size: 1.15em; margin-bottom: 14px; color: #333; }
+
+.note { color: #666; font-size: 0.92em; margin-top: 10px; }
+.note.warn { color: #c62828; }
+
+/* 規格ボタン */
+.spec-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.spec-btn {
+    padding: 14px 8px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    background: #f8f9fa;
+    font-size: 16px;
+    cursor: pointer;
+}
+.spec-btn.active { border-color: #42a5f5; background: #e3f2fd; font-weight: bold; }
+.spec-btn small { color: #666; }
+
+/* カメラ */
+.camera-wrap {
+    position: relative;
+    width: min(100%, 420px);
+    aspect-ratio: 3 / 4;
+    margin: 0 auto;
+    background: #111;
+    border-radius: 12px;
+    overflow: hidden;
+}
+.camera-wrap video {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1); /* インカメのプレビューは鏡像が自然 */
+}
+.camera-wrap canvas {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+}
+.guide-label {
+    position: absolute; left: 0; right: 0; bottom: 8px;
+    text-align: center;
+    color: white; font-size: 13px;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+    pointer-events: none;
+}
+
+.row {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    margin-top: 14px;
+}
+
+.btn {
+    padding: 11px 18px;
+    border: none; border-radius: 8px;
+    font-size: 15px; cursor: pointer;
+    background: #eceff1; color: #333;
+    display: inline-block;
+}
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-primary { background: #42a5f5; color: white; }
+.btn-danger { background: #ef5350; color: white; }
+.btn-warning { background: #ffa726; color: white; }
+
+/* 編集 */
+.edit-wrap { text-align: center; }
+#editCanvas {
+    width: min(100%, 340px);
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    touch-action: none;
+    cursor: grab;
+}
+
+footer { text-align: center; padding: 20px; color: #888; font-size: 14px; }
+footer div { margin-bottom: 8px; }
+footer a { color: #888; }

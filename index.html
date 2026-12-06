@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ポケット証明写真（ポケ写）</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📸 ポケット証明写真</h1>
+            <p>スマホのインカメで証明写真を撮ろう。写真は端末の外に出ません。</p>
+        </div>
+
+        <main>
+            <!-- 規格選択 -->
+            <section>
+                <h2>1. 規格を選ぶ</h2>
+                <div class="spec-list" id="specList"><!-- 動的に生成 --></div>
+                <p class="note" id="specNote"></p>
+            </section>
+
+            <!-- 撮影 -->
+            <section id="shootSection">
+                <h2>2. 撮る</h2>
+                <div class="camera-wrap">
+                    <video id="video" autoplay playsinline muted></video>
+                    <canvas id="guideCanvas"></canvas>
+                    <div class="guide-label">顔を枠に合わせてください（頭のてっぺんとあごの線）</div>
+                </div>
+                <div class="row">
+                    <button type="button" class="btn btn-primary" id="startCameraBtn">📷 カメラを起動</button>
+                    <button type="button" class="btn btn-danger" id="captureBtn" disabled>撮影する</button>
+                    <label class="btn btn-warning" for="fileInput">🖼 写真を選ぶ</label>
+                    <input type="file" id="fileInput" accept="image/*" hidden>
+                </div>
+                <p class="note">プレビューは鏡像ですが、保存される写真は鏡像ではありません。明るい場所で、正面を向いて撮ってください。</p>
+            </section>
+
+            <!-- 編集 -->
+            <section id="editSection" hidden>
+                <h2>3. 位置を合わせて仕上げる</h2>
+                <div class="edit-wrap">
+                    <canvas id="editCanvas"></canvas>
+                </div>
+                <div class="row">
+                    <label>拡大 <input type="range" id="zoomRange" min="1" max="3" step="0.01" value="1"></label>
+                    <span class="note">ドラッグで位置を動かせます</span>
+                </div>
+                <div class="row">
+                    <span>背景：</span>
+                    <button type="button" class="btn bg-btn" data-bg="original">そのまま</button>
+                    <button type="button" class="btn bg-btn" data-bg="#ffffff">白</button>
+                    <button type="button" class="btn bg-btn" data-bg="#dbeeff">水色</button>
+                    <button type="button" class="btn bg-btn" data-bg="#e8e8e8">グレー</button>
+                </div>
+                <p class="note" id="bgStatus">背景の置き換えは端末内で処理します（初回だけ処理用ライブラリを読み込みます）。</p>
+                <p class="note warn" id="passportWarn" hidden>⚠️ パスポート用は加工に厳しく、背景を置き換えた写真は窓口で受け付けられない場合があります。無地の壁の前で撮って「そのまま」を使うのが安全です。</p>
+                <div class="row">
+                    <button type="button" class="btn btn-primary" id="downloadBtn">⬇️ 1枚を保存</button>
+                    <button type="button" class="btn btn-primary" id="sheetBtn">⬇️ 印刷用シート（L判）を保存</button>
+                    <button type="button" class="btn" id="retakeBtn">撮り直す</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <div><strong>製作者：すず</strong></div>
+        <div><a href="privacy_policy.html">📜 プライバシーポリシー</a></div>
+        <div>写真データはあなたの端末内でのみ処理され、サーバーへ送信されることはありません。</div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js" crossorigin="anonymous"></script>
+    <script src="script.js"></script>
+</body>
+</html>
